@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ti ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Pantalla de carga */
+    #loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #1e1e2f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1000;
+      color: #fff;
+      font-size: 1.5em;
+    }
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #ff4b5c;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+
+    /* Botón reproducir música */
+    #playMusicBtn {
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 1em;
+      font-weight: bold;
+      color: #fff;
+      background: #ff4b5c;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    #playMusicBtn:hover {
+      transform: scale(1.08);
+      background: #e84356;
+    }
+
+    /* Tarjetas */
+    .card {
+      display: none;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      max-width: 450px;
+      width: 90%;
+      animation: fadeIn 2s ease;
+      z-index: 2;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-block;
+      margin: 12px;
+      padding: 12px 28px;
+      font-size: 1.1em;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, #ff758c, #ff4b5c);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #ff4b5c, #ff758c);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      width: 300%;
+      height: 300%;
+      background: rgba(255,255,255,0.2);
+      top: -100%;
+      left: -100%;
+      transform: rotate(45deg);
+      transition: all 0.5s ease;
+    }
+    .btn:hover::before {
+      top: -50%;
+      left: -50%;
+    }
+
+    /* Corazones explosión */
+    .heart {
+      position: fixed;
+      font-size: 2rem;
+      color: #ff4b5c;
+      text-shadow: 0 0 10px #fff;
+      animation: explode 1s forwards;
+      pointer-events: none;
+    }
+    @keyframes explode {
+      0% { transform: scale(0.5) translate(0,0); opacity: 1; }
+      100% { transform: scale(2.5) translate(var(--x), var(--y)); opacity: 0; }
+    }
+
+    /* Corazones flotando */
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.8);
+      animation: floatUp 8s linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Mensaje */
+    #mensaje {
+      margin-top: 20px;
+      font-size: 1.5em;
+      font-weight: bold;
+      min-height: 2em;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de carga -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+    <button id="playMusicBtn" onclick="startMusic()">Continuar</button>
+  </div>
+
+  <!-- Música -->
+  <audio id="bg-music" loop>
+    <source src="virlan.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tarjeta 1 -->
+  <div class="card" id="card1">
+    <p>Desde que llegaste a mi vida, todo se volvió más bonito.  
+       Tu forma de ser, tu sonrisa y literal todo de ti.  
+       Eres una persona increíble y lograste darle un brillo único a mi mundo. 💕</p>
+    <button class="btn" onclick="siguienteTarjeta()">-></button>
+  </div>
+
+  <!-- Tarjeta 2 -->
+  <div class="card" id="card2">
+    <h1>Pero tengo algo que decirte...</h1>
+    <button class="btn" onclick="terceraTarjeta()">...</button>
+  </div>
+
+  <!-- Tarjeta 3 -->
+  <div class="card" id="card3">
+    <button class="btn" onclick="cuartaTarjeta()">...</button>
+  </div>
+
+  <!-- Tarjeta 4 (final) -->
+  <div class="card" id="card4">
+    <h1>¿Quieres ser mi novia? ❤️</h1>
+    <button class="btn" onclick="responder('Sí 💖')">Sí 💖</button>
+    <button class="btn" onclick="responder('Obvio que sí 😍')">Obvio que sí 😍</button>
+    <button class="btn" onclick="responder('Mejor mierda 🤣')">Mejor mierda 🤣</button>
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    // Iniciar música
+    function startMusic() {
+      const music = document.getElementById('bg-music');
+      music.play();
+      document.getElementById('playMusicBtn').style.display = 'none';
+      setTimeout(() => {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('card1').style.display = 'block';
+      }, 10000);
+    }
+
+    function siguienteTarjeta() {
+      document.getElementById('card1').style.display = 'none';
+      document.getElementById('card2').style.display = 'block';
+    }
+
+    function terceraTarjeta() {
+      document.getElementById('card2').style.display = 'none';
+      document.getElementById('card3').style.display = 'block';
+    }
+
+    function cuartaTarjeta() {
+      document.getElementById('card3').style.display = 'none';
+      document.getElementById('card4').style.display = 'block';
+    }
+
+    // Corazones flotando
+    function crearCorazonFlotante() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      heart.style.animationDuration = (Math.random() * 5 + 4) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000); 
+    }
+    setInterval(crearCorazonFlotante, 500);
+
+    // Corazones explosión
+    function responder(respuesta) {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = (window.innerWidth/2) + "px";
+        heart.style.top = (window.innerHeight/2) + "px";
+        heart.style.setProperty('--x', `${Math.random() * 500 - 250}px`);
+        heart.style.setProperty('--y', `${Math.random() * 500 - 250}px`);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      }
+      const mensaje = document.getElementById("mensaje");
+      mensaje.innerHTML = "Sabía que dirías que " + respuesta + "💕";
+    }
+  </script>
+</body>
+</html>
